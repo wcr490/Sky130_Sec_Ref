@@ -1,0 +1,33 @@
+# Magic Full DRC Report (sky130A drc(full))
+# Top Cell: SEC_REF_TOP
+# Bounding Box: (0.000, 0.000) -> (118.000, 192.500) um (118.00 x 192.50 um)
+# Total Violations: 0
+
+
+Magic 8.3 revision 525 - Compiled on Thu Nov 19 19:46:12 CST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Processing system .magicrc file
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.530-0-g8afc834
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: library
+Reading "SEC_REF_TOP".
+Reading "REF_FILTER_IBIAS".
+Reading "REF_RBAD".
+Reading "REF_CORE".
+Reading "REF_STARTUP".
+Reading "REF_OPAMP".
+Reading "REF_FILTER_VREF".
+Reading "SP_PMOSCAP_XCH_CELL".
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+DRC_COUNT 0
+No errors found.

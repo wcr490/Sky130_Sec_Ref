@@ -1,0 +1,148 @@
+* SEC_REF_TOP combined top-level schematic
+* REF_CORE schematic (3x3 PNP + XR1 + XR2A/B 1..9 + XRT + 4 dummy resistors)
+.subckt REF_CORE ref_a ref_b vbg vss
+XQ1 vss vss ref_a sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2A vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2B vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2C vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2D vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2E vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2F vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2G vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2H vss vss ref_e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XR1 ref_b ref_e2 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_1 vbg r2a_1 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_2 r2a_1 r2a_2 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_3 r2a_2 r2a_3 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_4 r2a_3 r2a_4 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_5 r2a_4 r2a_5 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_6 r2a_5 r2a_6 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_7 r2a_6 r2a_7 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_8 r2a_7 r2a_8 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_9 r2a_8 r2a_9 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2A_XRT r2a_9 ref_a vss sky130_fd_pr__res_high_po_1p41 l=3
+XR2B_1 vbg r2b_1 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_2 r2b_1 r2b_2 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_3 r2b_2 r2b_3 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_4 r2b_3 r2b_4 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_5 r2b_4 r2b_5 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_6 r2b_5 r2b_6 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_7 r2b_6 r2b_7 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_8 r2b_7 r2b_8 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_9 r2b_8 r2b_9 vss sky130_fd_pr__res_high_po_1p41 l=24
+XR2B_XRT r2b_9 ref_b vss sky130_fd_pr__res_high_po_1p41 l=3
+XD_L  vss vss vss sky130_fd_pr__res_high_po_1p41 l=24
+XD_R  vss vss vss sky130_fd_pr__res_high_po_1p41 l=24
+XD_AT vss vss vss sky130_fd_pr__res_high_po_1p41 l=13
+XD_BT vss vss vss sky130_fd_pr__res_high_po_1p41 l=13
+.ends
+
+* REF_OPAMP schematic (XMN2=F2, stacked XCC, 7 dummy FETs)
+.subckt REF_OPAMP vhold vss vbg ref_a ref_b ref_pg ref_sd ibias
+* Top 14F current mirror (5/2 F2 each, XMP6 F1, 3 dummy F1)
+XMP1_0 vbg   ref_pg vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMP1_1 vbg   ref_pg vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMP5   ref_t ref_pg vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMP2   ref_pg ref_pg vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMP4   ibias ref_pg vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMP6   ref_sd ref_pg vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=2 m=1 nf=1
+XD_T0  vhold vhold vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=2 m=1 nf=1
+XD_T1  vhold vhold vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=2 m=1 nf=1
+XD_T2  ref_sd vhold vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=2 m=1 nf=1
+* Mid 10F ABBA input pair (XMA<1:0>, XMB<1:0> 5/2 F2, 2 dummy F1)
+XMA_0  ref_o2 ref_a ref_t vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMA_1  ref_o2 ref_a ref_t vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMB_0  ref_o1 ref_b ref_t vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XMB_1  ref_o1 ref_b ref_t vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=2 m=1 nf=2
+XD_M0  ref_t vhold ref_t vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=2 m=1 nf=1
+XD_M1  ref_t vhold ref_t vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=2 m=1 nf=1
+* Bot 6F NMOS load + 2nd stage (XMD1/2 5/4 F1, XMN2 5/4 F2, 2 dummy F1)
+XMD1   ref_o2 ref_o2 vss vss sky130_fd_pr__nfet_g5v0d10v5 w=5 l=4 m=1 nf=1
+XMD2   ref_o1 ref_o2 vss vss sky130_fd_pr__nfet_g5v0d10v5 w=5 l=4 m=1 nf=1
+XMN2   ref_pg ref_o1 vss vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=4 m=1 nf=2
+XD_B0  vss vss ref_o2 vss sky130_fd_pr__nfet_g5v0d10v5 w=5 l=4 m=1 nf=1
+XD_B1  ref_o1 vss vss vss sky130_fd_pr__nfet_g5v0d10v5 w=5 l=4 m=1 nf=1
+* XCC stacked MIM (M4=ref_o1, M3/M5=vss)
+XCC_0  ref_o1 vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30 m=1
+XCC_1  vss ref_o1 sky130_fd_pr__cap_mim_m3_2 w=28.3 l=29.6 m=1
+.ends REF_OPAMP
+
+* REF_STARTUP schematic (XMS3 as 4x 1/10 series, XMS2+XMS4, XMS1)
+.subckt REF_STARTUP ref_pg ref_sd vhold vss
+XMS3_0 vhold vss st_n1 vhold sky130_fd_pr__pfet_g5v0d10v5 w=1 l=10
+XMS3_1 st_n1 vss st_n2 vhold sky130_fd_pr__pfet_g5v0d10v5 w=1 l=10
+XMS3_2 st_n2 vss st_n3 vhold sky130_fd_pr__pfet_g5v0d10v5 w=1 l=10
+XMS3_3 st_n3 vss ref_st vhold sky130_fd_pr__pfet_g5v0d10v5 w=1 l=10
+XMS2_0 ref_st ref_sd vss vss sky130_fd_pr__nfet_g5v0d10v5 w=5 l=4
+XMS2_1 ref_st ref_sd vss vss sky130_fd_pr__nfet_g5v0d10v5 w=5 l=4
+XMS4   ref_sd ref_sd vss vss sky130_fd_pr__nfet_g5v0d10v5 w=5 l=4
+XMS1   ref_pg ref_st vss vss sky130_fd_pr__nfet_g5v0d10v5 w=1 l=4
+.ends
+
+* REF_FILTER_VREF schematic (XCF x6 stacked + XRF)
+.subckt REF_FILTER_VREF vbg vref vss
+XRF vbg vref vss sky130_fd_pr__res_xhigh_po_0p69 l=69
+XRF_DUM vss vss vss sky130_fd_pr__res_xhigh_po_0p69 l=69
+XCF0 vref vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
+XCF1 vss vref sky130_fd_pr__cap_mim_m3_2 w=28.3 l=29.6
+XCF2 vref vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
+XCF3 vss vref sky130_fd_pr__cap_mim_m3_2 w=28.3 l=29.6
+XCF4 vref vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
+XCF5 vss vref sky130_fd_pr__cap_mim_m3_2 w=28.3 l=29.6
+.ends
+
+* REF_FILTER_IBIAS schematic (XCB x6 stacked)
+.subckt REF_FILTER_IBIAS ibias vss
+XCB0 ibias vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
+XCB1 vss ibias sky130_fd_pr__cap_mim_m3_2 w=28.3 l=29.6
+XCB2 ibias vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
+XCB3 vss ibias sky130_fd_pr__cap_mim_m3_2 w=28.3 l=29.6
+XCB4 ibias vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
+XCB5 vss ibias sky130_fd_pr__cap_mim_m3_2 w=28.3 l=29.6
+.ends
+
+* REF_RBAD schematic (XAH, XAN, XMT, XIH, XIN, XNR + dummy FETs)
+.subckt REF_RBAD vhold vss vref vbg ibias rbad
+* XAH comparator (XM1.G=vref, XM2.G=vbg)
+XAH_XM1 ref_xah_x vref ref_xah_t vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XAH_XM2 ref_h1    vbg  ref_xah_t vss sky130_fd_pr__nfet_g5v0d10v5 w=60 l=0.5 m=1 nf=12
+XAH_DN0 ref_xah_t vss  ref_xah_t vss sky130_fd_pr__nfet_g5v0d10v5 w=5  l=0.5 m=1 nf=1
+XAH_DN1 ref_xah_t vss  ref_xah_t vss sky130_fd_pr__nfet_g5v0d10v5 w=5  l=0.5 m=1 nf=1
+XAH_XP1 ref_xah_x ref_xah_x vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XAH_XP2 ref_h1    ref_xah_x vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XAH_DP0 ref_xah_x vhold vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=0.5 m=1 nf=1
+XAH_DP1 ref_xah_x vhold vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=0.5 m=1 nf=1
+XAH_XMT ref_xah_t ibias vss vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=1 m=1 nf=2
+
+* XAN comparator (XM1.G=vbg, XM2.G=vref)
+XAN_XM1 ref_xan_x vbg  ref_xan_t vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XAN_XM2 ref_n1    vref ref_xan_t vss sky130_fd_pr__nfet_g5v0d10v5 w=60 l=0.5 m=1 nf=12
+XAN_DN0 ref_xan_t vss  ref_xan_t vss sky130_fd_pr__nfet_g5v0d10v5 w=5  l=0.5 m=1 nf=1
+XAN_DN1 ref_xan_t vss  ref_xan_t vss sky130_fd_pr__nfet_g5v0d10v5 w=5  l=0.5 m=1 nf=1
+XAN_XP1 ref_xan_x ref_xan_x vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XAN_XP2 ref_n1    ref_xan_x vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XAN_DP0 ref_xan_x vhold vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=0.5 m=1 nf=1
+XAN_DP1 ref_xan_x vhold vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=5 l=0.5 m=1 nf=1
+XAN_XMT ref_xan_t ibias vss vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=1 m=1 nf=2
+
+* Logic: XIH, XIN, XNR (NAND2)
+XIH_P ref_h2 ref_h1 vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XIH_N ref_h2 ref_h1 vss   vss   sky130_fd_pr__nfet_g5v0d10v5 w=5  l=0.5 m=1 nf=1
+XIN_P ref_n2 ref_n1 vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XIN_N ref_n2 ref_n1 vss   vss   sky130_fd_pr__nfet_g5v0d10v5 w=5  l=0.5 m=1 nf=1
+XPA   rbad   ref_h2 vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XPB   rbad   ref_n2 vhold vhold sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XNA   rbad   ref_h2 ref_xnr_m vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+XNB   ref_xnr_m ref_n2 vss    vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=0.5 m=1 nf=2
+.ends REF_RBAD
+
+
+.subckt SEC_REF_TOP vhold vss vref ibias rbad
+XCORE    ref_a ref_b vbg vss REF_CORE
+XOPAMP   vhold vss vbg ref_a ref_b ref_pg ref_sd ibias REF_OPAMP
+XSTART   ref_pg ref_sd vhold vss REF_STARTUP
+XFILT_VR vbg vref vss REF_FILTER_VREF
+XFILT_IB ibias vss REF_FILTER_IBIAS
+XRBAD    vhold vss vref vbg ibias rbad REF_RBAD
+XMDC_VHOLD vhold vss vhold vhold sky130_fd_pr__pfet_g5v0d10v5 L=4 W=20 m=36
+.ends SEC_REF_TOP

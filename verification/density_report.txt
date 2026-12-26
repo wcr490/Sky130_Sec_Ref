@@ -1,0 +1,18 @@
+# Layer Area Coverage / Macro Density Report (sky130_sec_ref)
+# Macro Outline: 118.00 um x 192.50 um = 22715.00 um^2
+# Note: Standalone analog macro coverage reported prior to chip-level dummy fill.
+
+Layer      GDS        Description                Merged Area (um^2)   Coverage (%)
+----------------------------------------------------------------------------------
+nwell      64/20      N-Well                                5075.39         22.34%
+diff       65/20      Active Diffusion                      4013.24         17.67%
+tap        65/44      Substrate/Well Tap                     878.61          3.87%
+poly       66/20      Polysilicon                           4783.38         21.06%
+li1        67/20      Local Interconnect (LI1)              1314.17          5.79%
+met1       68/20      Metal 1                               1296.72          5.71%
+met2       69/20      Metal 2                               1073.57          4.73%
+met3       70/20      Metal 3                               7580.46         33.37%
+met4       71/20      Metal 4                               6466.61         28.47%
+met5       72/20      Metal 5                               7646.88         33.66%
+capm       89/44      MIM Cap Top Plate (CAPM)              6300.00         27.73%
+cap2m      97/44      MIM Cap2 Top Plate (CAP2M)            5863.76         25.81%

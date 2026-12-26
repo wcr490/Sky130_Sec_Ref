@@ -1,0 +1,242 @@
+{
+  "corners": {
+    "tt_-40": {
+      "vref_mV": 1236.588,
+      "iq_uA": 70.549,
+      "ibias_uA": 7.635,
+      "v_ibias_mV": 1004.59,
+      "rbad_mV": 0.3746
+    },
+    "tt_27": {
+      "vref_mV": 1244.323,
+      "iq_uA": 88.663,
+      "ibias_uA": 9.595,
+      "v_ibias_mV": 967.72,
+      "rbad_mV": 0.4801
+    },
+    "tt_85": {
+      "vref_mV": 1246.904,
+      "iq_uA": 103.687,
+      "ibias_uA": 11.136,
+      "v_ibias_mV": 937.9,
+      "rbad_mV": 0.576
+    },
+    "tt_125": {
+      "vref_mV": 1246.986,
+      "iq_uA": 114.586,
+      "ibias_uA": 12.105,
+      "v_ibias_mV": 917.9,
+      "rbad_mV": 0.6657
+    },
+    "ff_-40": {
+      "vref_mV": 1233.487,
+      "iq_uA": 73.11,
+      "ibias_uA": 7.647,
+      "v_ibias_mV": 961.64,
+      "rbad_mV": 0.4155
+    },
+    "ff_27": {
+      "vref_mV": 1240.158,
+      "iq_uA": 95.275,
+      "ibias_uA": 9.61,
+      "v_ibias_mV": 923.08,
+      "rbad_mV": 0.6068
+    },
+    "ff_85": {
+      "vref_mV": 1241.835,
+      "iq_uA": 119.008,
+      "ibias_uA": 11.153,
+      "v_ibias_mV": 891.73,
+      "rbad_mV": 0.8865
+    },
+    "ss_-40": {
+      "vref_mV": 1238.768,
+      "iq_uA": 69.373,
+      "ibias_uA": 7.619,
+      "v_ibias_mV": 1048.0,
+      "rbad_mV": 0.3651
+    },
+    "ss_27": {
+      "vref_mV": 1247.944,
+      "iq_uA": 87.363,
+      "ibias_uA": 9.572,
+      "v_ibias_mV": 1013.0,
+      "rbad_mV": 0.4681
+    },
+    "ss_85": {
+      "vref_mV": 1251.719,
+      "iq_uA": 101.749,
+      "ibias_uA": 11.108,
+      "v_ibias_mV": 984.85,
+      "rbad_mV": 0.5511
+    },
+    "fs_-40": {
+      "vref_mV": 1236.645,
+      "iq_uA": 69.72,
+      "ibias_uA": 7.62,
+      "v_ibias_mV": 1065.03,
+      "rbad_mV": 0.3618
+    },
+    "fs_27": {
+      "vref_mV": 1244.409,
+      "iq_uA": 87.616,
+      "ibias_uA": 9.58,
+      "v_ibias_mV": 1030.24,
+      "rbad_mV": 0.4649
+    },
+    "fs_85": {
+      "vref_mV": 1247.026,
+      "iq_uA": 101.939,
+      "ibias_uA": 11.12,
+      "v_ibias_mV": 1002.28,
+      "rbad_mV": 0.5476
+    },
+    "sf_-40": {
+      "vref_mV": 1236.539,
+      "iq_uA": 71.529,
+      "ibias_uA": 7.648,
+      "v_ibias_mV": 944.75,
+      "rbad_mV": 0.3935
+    },
+    "sf_27": {
+      "vref_mV": 1244.252,
+      "iq_uA": 92.961,
+      "ibias_uA": 9.608,
+      "v_ibias_mV": 906.08,
+      "rbad_mV": 0.5665
+    },
+    "sf_85": {
+      "vref_mV": 1246.815,
+      "iq_uA": 120.358,
+      "ibias_uA": 11.15,
+      "v_ibias_mV": 874.63,
+      "rbad_mV": 0.9222
+    }
+  },
+  "tc": {
+    "tt": {
+      "tc_m40_85_ppm_C": 66.32,
+      "v27_mV": 1244.323,
+      "vmin_85_mV": 1236.588,
+      "vmax_85_mV": 1246.904,
+      "tc_m40_125_ppm_C": 50.65
+    },
+    "ff": {
+      "tc_m40_85_ppm_C": 53.85,
+      "v27_mV": 1240.158,
+      "vmin_85_mV": 1233.487,
+      "vmax_85_mV": 1241.835
+    },
+    "ss": {
+      "tc_m40_85_ppm_C": 83.02,
+      "v27_mV": 1247.944,
+      "vmin_85_mV": 1238.768,
+      "vmax_85_mV": 1251.719
+    },
+    "fs": {
+      "tc_m40_85_ppm_C": 66.74,
+      "v27_mV": 1244.409,
+      "vmin_85_mV": 1236.645,
+      "vmax_85_mV": 1247.026
+    },
+    "sf": {
+      "tc_m40_85_ppm_C": 66.07,
+      "v27_mV": 1244.252,
+      "vmin_85_mV": 1236.539,
+      "vmax_85_mV": 1246.815
+    }
+  },
+  "line": {
+    "tt": {
+      "line_reg_mV_V_2p7_3p6": 0.471,
+      "vmin_1pct_V": 1.82,
+      "vref_3p3_mV": 1244.323
+    },
+    "ff": {
+      "line_reg_mV_V_2p7_3p6": 0.504,
+      "vmin_1pct_V": 1.76,
+      "vref_3p3_mV": 1240.158
+    },
+    "ss": {
+      "line_reg_mV_V_2p7_3p6": 0.49,
+      "vmin_1pct_V": 1.9,
+      "vref_3p3_mV": 1247.944
+    },
+    "fs": {
+      "line_reg_mV_V_2p7_3p6": 0.493,
+      "vmin_1pct_V": 1.76,
+      "vref_3p3_mV": 1244.409
+    },
+    "sf": {
+      "line_reg_mV_V_2p7_3p6": 0.48,
+      "vmin_1pct_V": 1.9,
+      "vref_3p3_mV": 1244.252
+    }
+  },
+  "psrr": {
+    "tt": {
+      "10Hz": 67.27,
+      "1kHz": 67.23,
+      "100kHz": 51.71,
+      "1MHz": 51.03
+    },
+    "ff": {
+      "10Hz": 66.62,
+      "1kHz": 66.59,
+      "100kHz": 52.15,
+      "1MHz": 51.43
+    },
+    "ss": {
+      "10Hz": 67.09,
+      "1kHz": 67.05,
+      "100kHz": 52.18,
+      "1MHz": 52.1
+    },
+    "fs": {
+      "10Hz": 66.74,
+      "1kHz": 66.69,
+      "100kHz": 51.08,
+      "1MHz": 50.35
+    },
+    "sf": {
+      "10Hz": 67.34,
+      "1kHz": 67.29,
+      "100kHz": 52.16,
+      "1MHz": 51.43
+    }
+  },
+  "startup": {
+    "tt_27": {
+      "vref_final_mV": 1244.323,
+      "t_settle_1pct_us": 24.33,
+      "rbad_final_mV": 0.4777
+    },
+    "ff_85": {
+      "vref_final_mV": 1241.835,
+      "t_settle_1pct_us": 22.38,
+      "rbad_final_mV": 0.877
+    },
+    "ss_m40": {
+      "vref_final_mV": 1238.768,
+      "t_settle_1pct_us": 26.25,
+      "rbad_final_mV": 0.3524
+    }
+  },
+  "rbad_fault": {
+    "rbad_pre_mV": 0.4801,
+    "rbad_peak_V": 3.299,
+    "rbad_post_mV": 0.48
+  },
+  "sch_tt_27_vref_mV": 1241.562,
+  "mc_local": {
+    "N": 100,
+    "vref_27_mean_mV": 1242.0,
+    "vref_27_sigma_mV": 32.29,
+    "vref_27_sigma_pct": 2.6,
+    "vref_27_3sigma_pct": 7.8,
+    "vref_27_min_mV": 1169.56,
+    "vref_27_max_mV": 1317.35,
+    "tc_m40_85_median_ppm_C": 170.1,
+    "tc_m40_85_mean_ppm_C": 207.1
+  }
+}
